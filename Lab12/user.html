@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Formularz rejestracji</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            //definicja klasy User
+            class User{
+                constructor(email="", login="user",pass="user") {
+                    this.login=login;
+                    this.pass=pass;
+                    this.email=email;
+                }
+                pokaz(){
+                    return "Dane użytkownika: login:" + this.login + ", email:" + this.email;
+                }
+                formularzRejestracji(){
+                    var formularz = "<form id='formularzRejestracji'>";
+                    formularz += "<label for='email'>Email:</label>";
+                    formularz += "<input type='email' id='email' name='email' required><br>";
+                    formularz += "<label for='login'>Login:</label>";
+                    formularz += "<input type='text' id='login' name='login' required><br>";
+                    formularz += "<label for='pass'>Hasło:</label>";
+                    formularz += "<input type='password' id='pass' name='pass' required><br>";
+                    formularz += "<input type='submit' value='Zarejestruj'>";
+                    formularz += "</form>";
+                    document.getElementById('formularz').innerHTML=formularz;
+                    document.getElementById('formularzRejestracji').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        if (this.sprawdzUnikalnosc()) {
+                            this.rejestracja();
+                        } else {
+                            document.getElementById('info').innerHTML="Użytkownik o takim samym loginie lub emailu już istnieje!";
+                        }
+                    });
+                }
+                sprawdzUnikalnosc(){
+                    var login = document.getElementById('login').value;
+                    var email = document.getElementById('email').value;
+                    var users = Object.values(localStorage);
+                    for (var i = 0; i < users.length; i++) {
+                        var user = JSON.parse(users[i]);
+                        if (user.login === login || user.email === email) {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                rejestracja(){
+                    this.email=document.getElementById('email').value;
+                    this.login=document.getElementById('login').value;
+                    this.pass=document.getElementById('pass').value;
+                    localStorage.setItem(this.login.toString(), JSON.stringify(this));
+                    document.getElementById('info').innerHTML="Zarejestrowano użytkownika: " + this.pokaz();
+                }
+            } // koniec definicji klasy User
+            
+            //skrypt główny – instrukcje są wykonywane dopiero po załadowaniu DOM:
+            document.addEventListener('DOMContentLoaded', () => {
+                var user=new User(); 
+                console.log(user.pokaz());
+                user.formularzRejestracji();
+            });
+        </script>
+    </head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #formularz {
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        label {
+            margin-bottom: 5px;
+        }
+
+        input[type="email"],
+        input[type="text"],
+        input[type="password"] {
+            padding: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        input[type="submit"] {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #info {
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+    <body>
+        <div>
+            <h2>Rejestracja nowego użytkownika w localStorage</h2>
+            <!-- Przygotowanie elementów do wyświetlania formularza rejestracji
+            i danych i komunikatów informacyjnych -->
+            <div id='formularz'></div>
+            <div id='info'></div>
+        </div>
+    </body>
+</html>

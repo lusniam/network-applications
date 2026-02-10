@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garwolin - Miasto</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css"> <!-- Dodaje styl Bootstrap -->
+    <link rel="stylesheet" href="css/style.css"> <!-- Dodaje niestandardowy styl CSS -->
+    <link rel="stylesheet" href="css/lightbox.css"> <!-- Dodaje styl dla lightboxa -->
+    <script src="js/bootstrap.bundle.min.js"></script> <!-- Dodaje skrypt Bootstrap -->
+    <script src="js/jquery.js"></script> <!-- Dodaje bibliotekę jQuery -->
+    <script src="js/lightbox.js"></script> <!-- Dodaje skrypt dla lightboxa -->
+    <script src="js/skrypty.js"></script> <!-- Dodaje niestandardowe skrypty JS -->
+    <script> // Skrypt do ładowania Google Maps
+        (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+          key: "GOOGLE_API_KEY",
+          v: "weekly",
+          // Użyj parametru 'v', aby wskazać wersję do użycia (weekly, beta, alpha itp.).
+          // Dodaj inne parametry Bootstrap według potrzeb, używając camel case.
+        });
+    </script>
+    
+</head>
+<script>
+    $(document).ready(function(){
+        loadPage('main'); // Ładowanie strony głównej przez Wywołanie funkcji loadPage z argumentem 'main' po załadowaniu dokumentu
+    });
+</script>
+<body>
+    <!-- Pasek nawigacyjny -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand btn navmain" onclick="loadPage('main')">Garwolin</a> <!-- Przycisk nawigacji, wywołuje funkcję loadPage z argumentem 'main' po kliknięciu -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <!-- Przyciski nawigacji, wywołujące funkcję loadPage z odpowiednimi argumentami po kliknięciu -->
+                    <li class="nav-item"><a id="navabout" class="nav-link btn" onclick="loadPage('about')">O mieście</a></li>
+                    <li class="nav-item"><a id="navmiejsca" class="nav-link btn" onclick="loadPage('miejsca')">Ciekawe miejsca</a></li>
+                    <li class="nav-item"><a id="navzabytki" class="nav-link btn" onclick="loadPage('zabytki')">Zabytki</a></li>
+                    <li class="nav-item"><a id="navgaleria" class="nav-link btn" onclick="loadPage('galeria')">Galeria</a></li>
+                    <li class="nav-item"><a id="navmapa"class="nav-link btn" onclick="loadPage('mapa')">Mapa</a></li>
+                    <!-- Element dropdown z dodatkowymi opcjami nawigacji -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Inne</a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" onclick="loadPage('kontakt')">Kontakt</a></li>
+                            <li><a class="dropdown-item" onclick="loadPage('zrodla')">Źródła</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+    </nav>
+    <!-- Kontener na zawartość strony -->
+    <div id="container" class="container"></div>
+    <!-- Stopka z informacją o autorze -->
+    <footer class="py-5 bg-dark"><p class="m-0 text-center text-white">&copy;Maciej Luśnia 2024</p></footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Styl do poprawnego wyświetlania stopki na dole strony, niezależnie od rozmiaru treści */
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+  
+#container {
+    flex: 1;
+}
+
+footer {
+    width: 100%;
+}
+
+/* Styl do poprawnego wyświetlania zdjęć w galerii */
+.crop {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    display: flex;
+    margin: auto;
+}
+
+.carousel-item img {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.gallerypane {
+    padding: 0 5px;
+}
+
+.gallerypane img {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.gallerypane img:hover {
+    border: 1px solid #777;
+}
+

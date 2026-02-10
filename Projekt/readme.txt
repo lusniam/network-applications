@@ -1,0 +1,1 @@
+To jest strona typu SPA zrobiona na przedmiot Podstawy Aplikacji Internetowych. Aby ją otworzyć, należy otworzyć plik index.html.
